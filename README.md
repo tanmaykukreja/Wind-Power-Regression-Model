@@ -159,11 +159,6 @@ pip install numpy pandas matplotlib
 python wind_power_regression.py
 ```
 
-## Project Status
-
-**Status:** Initial quadratic regression implementation completed; experimentation and evaluation are ongoing.
-
-This project is part of my journey toward understanding machine learning by implementing algorithms from scratch and learning through experimentation.
 
 ---
 
