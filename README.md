@@ -1,6 +1,114 @@
-# Wind Power Prediction Using Quadratic Regression
+# Wind Power Prediction Using Quadratic Regression — India
 
-A machine learning project implementing **quadratic regression from scratch using NumPy** to model historical wind power data in India.
+An end-to-end machine learning project that explores India's historical wind power generation using **Quadratic Regression implemented from scratch with NumPy and independently using Scikit-learn**.
+
+The project includes model training, evaluation, comparison, and an interactive Streamlit dashboard for exploring predictions.
+
+<p align="center">
+  <a href="https://wind-power-regression-model-tvjnzeumrrb9zmukxhbsqm.streamlit.app/"><strong>🌬️ Live Interactive Dashboard</strong></a>
+</p>
+
+## Project Overview
+
+The objective is to model historical wind power generation in India using quadratic regression and evaluate how well the models generalize to unseen years.
+
+Two implementations are developed and compared:
+
+1. **From-Scratch Implementation:** Quadratic regression with manually implemented gradient descent using NumPy.
+2. **Scikit-Learn Implementation:** Quadratic regression using `PolynomialFeatures` and `LinearRegression`.
+
+The project also includes an interactive Streamlit application that loads the trained models and allows users to explore predictions for 2026–2035.
+
+## Dataset
+
+The dataset contains annual wind power generation observations for India.
+
+The data is divided chronologically to evaluate performance on later, unseen years.
+
+| Dataset | Years | Observations |
+|---|---|---:|
+| Training | 1989–2016 | 28 |
+| Testing | 2017–2024 | 8 |
+
+The input year is shifted by 2000 to keep the numerical input values smaller while preserving the spacing between years.
+
+**Measurement unit:** Megawatts (MW).
+
+## Model Implementations
+
+### 1. Quadratic Regression From Scratch
+
+The first implementation builds the regression algorithm using NumPy without relying on Scikit-learn's regression estimator.
+
+The hypothesis function is:
+
+\[
+h(x)=w_1+w_2x+w_3x^2
+\]
+
+Where:
+
+- \(w_1\): Intercept
+- \(w_2\): Linear coefficient
+- \(w_3\): Quadratic coefficient
+- \(x\): Year shifted by 2000
+
+**Optimization approach:**
+
+- Initial weights are set to zero.
+- The loss function is half Mean Squared Error.
+- Gradients are calculated manually.
+- Parameters are updated using gradient descent.
+- Training is performed for 1,000 iterations.
+
+### 2. Scikit-Learn Implementation
+
+The second implementation uses Scikit-learn to construct an equivalent quadratic regression model.
+
+The pipeline consists of:
+
+1. `PolynomialFeatures(degree=2)` to generate polynomial features.
+2. `LinearRegression` to fit the regression coefficients.
+
+This provides an independent implementation against which the from-scratch model can be evaluated.
+
+## Model Evaluation
+
+Both models are evaluated using:
+
+- Mean Squared Error (MSE)
+- R² Score
+
+### Experimental Results
+
+| Metric | From Scratch | Scikit-Learn |
+|---|---:|---:|
+| Training MSE (MW²) | 4.4234 | 3.5837 |
+| Testing MSE (MW²) | 35.7896 | 57.4903 |
+| Training R² | 0.9769 | 0.9810 |
+| Testing R² | 0.7507 | 0.6158 |
+
+The results show differences in training and testing performance between the two implementations.
+
+The from-scratch model achieved a higher testing R² in this experiment. These results should be interpreted in the context of the small dataset and the optimization configuration.
+
+**Note:** MSE is measured in MW², whereas R² is dimensionless. R² is not prediction accuracy expressed as a percentage.
+
+## Interactive Streamlit Dashboard
+
+The project includes a multi-page Streamlit application.
+
+**Dashboard features:**
+
+- Overview of the project and model performance.
+- Comparison of the two regression implementations.
+- Interactive predictions for 2026–2035.
+- Visualizations of historical and predicted wind power generation.
+- Model information and evaluation metrics.
+
+**Launch the application:**
+
+[Wind Power Prediction Dashboard](https://wind-power-regression-model-tvjnzeumrrb9zmukxhbsqm.streamlit.app/)
 
 ## Technologies Used
 
@@ -8,158 +116,86 @@ A machine learning project implementing **quadratic regression from scratch usin
 - NumPy
 - Pandas
 - Matplotlib
+- Scikit-Learn
+- Streamlit
+- Joblib
+- Git and GitHub
 
-## Project Overview
+## Repository Structure
 
-The objective is to train a quadratic regression model on historical wind power observations and evaluate its performance on later years.
+```text
+Wind-Power-Regression-Model/
+│
+├── app/
+│   └── app.py
+│
+├── models/
+│   ├── from_scratch_model.npz
+│   └── sklearn_model.pkl
+│
+├── notebooks/
+│   ├── 01_from_scratch_regression.ipynb
+│   ├── 02_sklearn_implementation.ipynb
+│   └── 03_model_comparison.ipynb
+│
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
 
-The dataset is divided chronologically into training and testing sets.
-
-| Dataset | Years | Observations |
-|---|---|---:|
-| Training | 1989–2016 | 28 |
-| Testing | 2017–2024 | 8 |
-
-The input year is shifted by 2000 to keep input values smaller while preserving the spacing between years.
-
-## Model Implementation
-
-### 1. Hypothesis Function
-
-The model uses quadratic regression to capture a nonlinear relationship between year and wind power.
-
-It has three trainable parameters:
-
-- **w1:** Intercept or baseline prediction.
-- **w2:** Coefficient of the linear term.
-- **w3:** Coefficient of the quadratic term.
-
-The quadratic term allows the model to represent a curved relationship rather than restricting it to a straight line.
-
-### 2. Cost Function
-
-The model uses half the Mean Squared Error (MSE) as its cost function.
-
-The cost measures the average squared difference between predicted and actual wind power values. The training process aims to minimize this cost.
-
-### 3. Gradient Descent
-
-Gradient descent is used to optimize the model parameters.
-
-During each iteration, the model:
-
-1. Generates predictions using the current parameters.
-2. Calculates the difference between predicted and actual values.
-3. Computes the gradients for all three parameters.
-4. Updates the parameters using the learning rate.
-5. Repeats the process to reduce the cost.
-
-The learning rate controls the size of each update and influences the convergence of training.
-
-All gradient calculations and parameter updates are implemented using NumPy.
-
-## Training Configuration
-
-| Parameter | Value |
-|---|---|
-| Model | Quadratic regression |
-| Initial weights | Zero |
-| Training iterations | 1,000 |
-| Training observations | 28 |
-| Testing observations | 8 |
-| Optimization algorithm | Gradient descent |
-| Loss function | Half Mean Squared Error |
-
-## Evaluation Metrics
-
-### R² Score
-
-The coefficient of determination measures how well the model explains variation in the observed values compared with a baseline that predicts the mean.
-
-- **R² = 1:** Perfect predictions.
-- **R² = 0:** Equivalent to the mean-baseline prediction.
-- **R² less than 0:** Worse than the mean-baseline prediction.
-
-R² is not prediction accuracy expressed as a percentage.
-
-### Adjusted R²
-
-Adjusted R² accounts for the number of predictors used by the model. It helps evaluate model fit while considering model complexity.
-
-The two predictors used are the shifted year and its square.
-
-## Experimental Results
-
-| Metric | Training | Testing |
-|---|---:|---:|
-| R² | 0.7778 | 0.7239 |
-| Adjusted R² | 0.7600 | 0.6134 |
-
-These results are from a recorded experiment and should be recalculated using predictions generated after the final weight update.
-
-The testing dataset contains only eight observations, so individual prediction errors can noticeably affect the evaluation scores.
-
-## Visualizations
-
-The following visualizations can help analyze model behavior:
-
-- **Learning curve:** Shows how the cost changes across training iterations.
-- **Actual vs. predicted values:** Compares model predictions with observed wind power.
-- **Training and testing comparison:** Illustrates model fit on historical observations and performance on later years.
-
-## Key Learnings
-
-- Implementing quadratic regression from scratch.
-- Understanding polynomial features.
-- Deriving and implementing gradients.
-- Optimizing parameters using gradient descent.
-- Calculating the cost function using NumPy.
-- Splitting data chronologically into training and testing sets.
-- Evaluating regression models using R² and adjusted R².
-- Understanding the difference between fitting training data and generalizing to unseen observations.
-- Experimenting with learning rates and observing their effects on convergence.
-
-## Limitations
-
-- The dataset contains a limited number of annual observations.
-- The testing set contains only eight observations.
-- A quadratic model may not capture changes in long-term growth patterns.
-- Year is the only original input feature, so other factors affecting wind power are not represented.
-- Model performance depends on the training configuration.
-- Historical trends alone do not guarantee reliable future forecasts.
-
-## Future Improvements
-
-- Add Root Mean Squared Error (RMSE) and Mean Absolute Error (MAE).
-- Plot the learning curve and inspect convergence.
-- Experiment with different learning rates and iteration counts.
-- Investigate feature scaling to improve gradient descent.
-- Compare the implementation with a trusted machine learning library.
-- Explore additional relevant input features.
-- Evaluate the model on more observations when suitable data becomes available.
-
-## How to Run
+## Running Locally
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/tanmaykukreja/wind-power-regression.git
-cd wind-power-regression
+git clone https://github.com/tanmaykukreja/Wind-Power-Regression-Model.git
 ```
 
-### 2. Install Dependencies
+### 2. Navigate to the Project
 
 ```bash
-pip install numpy pandas matplotlib
+cd Wind-Power-Regression-Model
 ```
 
-### 3. Run the Project
+### 3. Install Dependencies
 
 ```bash
-python wind_power_regression.py
+pip install -r requirements.txt
 ```
 
+### 4. Launch the Dashboard
+
+```bash
+python -m streamlit run app/app.py
+```
+
+The application will be available at the local URL displayed in your terminal.
+
+## Limitations
+
+- The dataset contains a limited number of annual observations.
+- The testing dataset contains only eight observations.
+- Year is the primary input feature; other factors affecting wind power generation are not represented.
+- A quadratic model may not capture changes in long-term growth patterns.
+- Predictions for 2026–2035 are extrapolations beyond the observed dataset, not verified future generation values.
+- Model performance depends on the training configuration and available data.
+
+## Key Learnings
+
+- Implementing quadratic regression from scratch.
+- Understanding polynomial feature transformation.
+- Deriving and implementing gradients manually.
+- Optimizing model parameters using gradient descent.
+- Working with Scikit-learn regression pipelines.
+- Comparing independent implementations of the same algorithm.
+- Evaluating regression models using MSE and R².
+- Saving and loading trained model artifacts.
+- Building an interactive ML application using Streamlit.
+- Managing project development using Git and GitHub.
+- Deploying a machine learning application.
 
 ---
 
-*Built with Python and NumPy as a hands-on introduction to machine learning fundamentals.*
+**Author:** Tanmay Kukreja
+
+*Built as a hands-on exploration of machine learning fundamentals, regression, model evaluation, and deployment.*
